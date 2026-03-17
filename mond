@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Servidor Minecraft</title>
+<style>
+body{font-family:Arial;background:#0f172a;color:white;margin:0}
+header{background:#020617;padding:20px;text-align:center}
+.container{max-width:1000px;margin:auto;padding:20px}
+.card{background:#1e293b;padding:20px;border-radius:12px;margin-bottom:20px}
+button{padding:10px 20px;border:none;border-radius:8px;background:#22c55e;color:white;font-size:16px;cursor:pointer}
+.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.item{background:#0f172a;padding:15px;border-radius:10px;text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Meu Servidor Minecraft</h1>
+<p id="status">Verificando status...</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>IP do Servidor</h2>
+<p id="ip">play.seuservidor.com</p>
+<button onclick="copyIP()">Copiar IP</button>
+</div>
+
+<div class="card">
+<h2>Loja</h2>
+<div class="shop">
+
+<div class="item">
+<h3>Kit Guerreiro</h3>
+<p>Espada + Armadura</p>
+<button>Comprar</button>
+</div>
+
+<div class="item">
+<h3>VIP</h3>
+<p>Vantagens exclusivas</p>
+<button>Comprar</button>
+</div>
+
+<div class="item">
+<h3>Coins</h3>
+<p>1000 moedas</p>
+<button>Comprar</button>
+</div>
+
+</div>
+</div>
+
+</div>
+
+<script>
+const serverIP = "play.seuservidor.com";
+
+fetch(`https://api.mcsrvstat.us/2/${serverIP}`)
+.then(res => res.json())
+.then(data => {
+ if(data.online){
+ document.getElementById("status").innerText = `Online - ${data.players.online}/${data.players.max} jogadores`;
+ }else{
+ document.getElementById("status").innerText = "Servidor Offline";
+ }
+});
+
+function copyIP(){
+navigator.clipboard.writeText(serverIP);
+alert("poseidon.lura.host:39030");
+}
+</script>
+
+</body>
+</html>
